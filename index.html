@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitor OCR de PDFs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Leitor OCR de Documentos PDF</h1>
+        <p>Carregue até 50 arquivos PDF para extrair o texto.</p>
+    </header>
+
+    <main>
+        <div class="container-upload">
+            <h2>1. Carregar Documentos</h2>
+            <input type="file" id="pdf-input" multiple accept=".pdf">
+            <label for="pdf-input" class="upload-button">Selecionar Arquivos</label>
+            <div id="status">Nenhum arquivo selecionado.</div>
+        </div>
+
+        <div class="container-processamento">
+            <div class="coluna-arquivos">
+                <h2>2. Fila de Processamento</h2>
+                <input type="text" id="filtro-arquivos" placeholder="Filtrar arquivos por nome...">
+                <ul id="lista-arquivos">
+                    </ul>
+            </div>
+
+            <div class="coluna-extracao">
+                <h2>3. Texto Extraído</h2>
+                <div id="nome-arquivo-ativo">Selecione um arquivo para ver o texto.</div>
+                <div id="texto-extraido" contenteditable="false" title="Selecione o texto aqui e clique no campo da tabela.">
+                    <p class="placeholder">O texto do documento selecionado aparecerá aqui após o processamento...</p>
+                </div>
+            </div>
+
+            <div class="coluna-tabela">
+                <h2>4. Tabela de Dados</h2>
+                <p>Selecione um texto à esquerda e clique em uma célula para colar.</p>
+                <table id="tabela-dados">
+                    <thead>
+                        <tr>
+                            <th contenteditable="true">Informação 1</th>
+                            <th contenteditable="true">Informação 2</th>
+                            <th contenteditable="true">Informação 3</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                        </tr>
+                        <tr>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                        </tr>
+                         <tr>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                            <td contenteditable="true"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="controles-tabela">
+                    <button id="btn-add-linha">+ Adicionar Linha</button>
+                    <button id="btn-add-coluna">+ Adicionar Coluna</button>
+                </div>
+                <div class="controles-tabela">
+                    <button id="btn-copiar-tabela">Copiar Tabela (CSV)</button>
+                    <button id="btn-limpar-tabela">Limpar Tabela</button>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.11.338/pdf.min.js"></script>
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js'></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
